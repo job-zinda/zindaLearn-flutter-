@@ -63,16 +63,15 @@ class MyApp extends StatelessWidget {
 
         initialRoute: "/splash",
 
-         routes: {
+        routes: {
           "/splash": (context) => const SplashScreen(),
 
-         
           "/home": (context) => const HomeScreen(),
 
           "/class": (context) => const ClassScreen(),
           "/teachers": (context) => const TeachersScreen(),
           "/chat": (context) => const ChatScreen(),
-           "/profile": (context) => const ProfileScreen(),
+          "/profile": (context) => const ProfileScreen(),
         },
       ),
     );

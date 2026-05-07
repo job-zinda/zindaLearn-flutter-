@@ -6,6 +6,7 @@ import '../core/constants/app_colors.dart';
 import '../core/constants/app_spacing.dart';
 import '../core/constants/app_gaps.dart';
 import '../core/utils/responsive.dart';
+import '../widgets/custom_app_bar.dart';
 
 class ContactUsScreen extends StatefulWidget {
   const ContactUsScreen({super.key});
@@ -22,27 +23,14 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
 
+      appBar: const AppAppBar(title: "Contact Admin"),
+
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(context.r(AppSpacing.screenPadding)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  IconButton(
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.arrow_back),
-                  ),
-                  const Text(
-                    "Contact Admin",
-                    style: TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                ],
-              ),
-
-              AppGaps.h20,
-
               Text(
                 "Choose an option",
                 style: TextStyle(
@@ -68,9 +56,9 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                       ? null
                       : () {
                           context.read<ContactProvider>().sendMessage(
-                                message: "Call request: Please call me back.",
-                                context: context,
-                              );
+                            message: "Call request: Please call me back.",
+                            context: context,
+                          );
                         },
                   icon: provider.isLoading
                       ? const SizedBox()
@@ -97,10 +85,10 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                       ? null
                       : () async {
                           await context.read<ContactProvider>().sendMessage(
-                                message: "Chat request: I want to chat with admin.",
-                                context: context,
-                                popOnSuccess: false,
-                              );
+                            message: "Chat request: I want to chat with admin.",
+                            context: context,
+                            popOnSuccess: false,
+                          );
 
                           if (!context.mounted) return;
                           Navigator.push(

@@ -5,6 +5,7 @@ import '../core/constants/app_gaps.dart';
 import '../core/constants/app_spacing.dart';
 import '../core/utils/responsive.dart';
 import '../providers/app_provider.dart';
+import '../widgets/custom_app_bar.dart';
 import 'course_details_screen.dart';
 
 class CoursesListScreen extends StatelessWidget {
@@ -21,27 +22,13 @@ class CoursesListScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
+      appBar: AppAppBar(title: title),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(context.r(AppSpacing.screenPadding)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  IconButton(
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.arrow_back),
-                  ),
-                  Text(
-                    title,
-                    style: TextStyle(
-                      fontSize: context.sp(20),
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
-              ),
               AppGaps.h12,
               const Text(
                 "Select a course to continue.",

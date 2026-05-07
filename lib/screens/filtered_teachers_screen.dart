@@ -6,6 +6,7 @@ import '../core/constants/app_spacing.dart';
 import '../core/constants/app_textstyle.dart';
 import '../core/utils/responsive.dart';
 import '../providers/app_provider.dart';
+import '../widgets/custom_app_bar.dart';
 import 'teacher_detailes_screen.dart';
 
 class FilteredTeachersScreen extends StatefulWidget {
@@ -44,21 +45,13 @@ class _FilteredTeachersScreenState extends State<FilteredTeachersScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
+      appBar: AppAppBar(title: title),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(context.r(AppSpacing.screenPadding)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  IconButton(
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.arrow_back),
-                  ),
-                  Text(title, style: AppTextStyles.heading),
-                ],
-              ),
               AppGaps.h6,
               Text(
                 app.selectedCourseTitle == null

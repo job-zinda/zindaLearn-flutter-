@@ -7,6 +7,7 @@ import '../core/utils/responsive.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../providers/app_provider.dart';
+import '../widgets/custom_app_bar.dart';
 
 class LearningTypeScreen extends StatefulWidget {
   const LearningTypeScreen({super.key});
@@ -32,6 +33,8 @@ class _LearningTypeScreenState extends State<LearningTypeScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
+
+      appBar: const AppAppBar(title: "Choose Learning Type"),
 
       bottomNavigationBar: Padding(
         padding: EdgeInsets.all(context.r(16)),
@@ -67,10 +70,6 @@ class _LearningTypeScreenState extends State<LearningTypeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AppGaps.h20,
-
-              const Text("Choose Learning Type", style: AppTextStyles.heading),
-
               AppGaps.h8,
 
               const Text(
@@ -112,7 +111,9 @@ class _LearningTypeScreenState extends State<LearningTypeScreen> {
 
                             decoration: BoxDecoration(
                               color: Colors.white,
-                              borderRadius: BorderRadius.circular(context.r(18)),
+                              borderRadius: BorderRadius.circular(
+                                context.r(18),
+                              ),
 
                               border: Border.all(
                                 color: isSelected
@@ -145,7 +146,9 @@ class _LearningTypeScreenState extends State<LearningTypeScreen> {
                                         color: AppColors.primary.withOpacity(
                                           0.1,
                                         ),
-                                        borderRadius: BorderRadius.circular(context.r(14)),
+                                        borderRadius: BorderRadius.circular(
+                                          context.r(14),
+                                        ),
                                       ),
                                       child: Icon(
                                         item == "group"

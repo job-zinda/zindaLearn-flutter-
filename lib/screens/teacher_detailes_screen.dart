@@ -6,8 +6,8 @@ import '../core/constants/app_gaps.dart';
 import '../core/utils/responsive.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
-import '../../core/constants/app_textstyle.dart';
 import '../../providers/app_provider.dart';
+import '../widgets/custom_app_bar.dart';
 
 class TeacherDetailsScreen extends StatelessWidget {
   const TeacherDetailsScreen({super.key});
@@ -46,24 +46,13 @@ class TeacherDetailsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
 
+      appBar: const AppAppBar(title: "Teacher Details"),
+
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(context.r(AppSpacing.screenPadding)),
           child: Column(
             children: [
-              Row(
-                children: [
-                  IconButton(
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.arrow_back),
-                  ),
-                  AppGaps.w10,
-                  const Text("Teacher Details", style: AppTextStyles.heading),
-                ],
-              ),
-
-              AppGaps.h20,
-
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(

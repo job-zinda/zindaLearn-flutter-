@@ -7,6 +7,7 @@ import '../core/utils/responsive.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_spacing.dart';
 import '../../providers/app_provider.dart';
+import '../widgets/custom_app_bar.dart';
 
 class ClassScreen extends StatefulWidget {
   const ClassScreen({super.key});
@@ -47,7 +48,7 @@ class _ClassScreenState extends State<ClassScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
 
-      // bottomNavigationBar: const MainBottomNav(currentIndex: 0),
+      appBar: const AppAppBar(title: "Choose Class"),
 
       body: SafeArea(
         child: Padding(
@@ -55,20 +56,6 @@ class _ClassScreenState extends State<ClassScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-           
-              Row(
-                children: [
-                  IconButton(
-                        onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.arrow_back),
-                      ),
-                      AppGaps.w8,
-          const Text("Choose Class", style: AppTextStyles.heading),
-                ],
-              ),
-
-    
-
               AppGaps.h6,
 
               const Text(
@@ -121,7 +108,7 @@ class _ClassScreenState extends State<ClassScreen> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) =>LearningTypeScreen(),
+                                builder: (context) => LearningTypeScreen(),
                               ),
                             );
                           },
